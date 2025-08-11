@@ -1,0 +1,221 @@
+.canvas-area {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(90deg, #f0f0f0 1px, transparent 1px), linear-gradient(0deg, #f0f0f0 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: auto;
+  // 提前为虚线边框预留空间，避免拖拽时布局抖动
+  border: 2px solid transparent;
+  box-sizing: border-box;
+
+  &.drag-over {
+    background:
+      linear-gradient(90deg, #e6f7ff 1px, transparent 1px), linear-gradient(0deg, #e6f7ff 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 2px dashed #1890ff;
+  }
+
+  // 栅格模式
+  &.show-grid {
+    background:
+      linear-gradient(90deg, #1890ff 1px, transparent 1px), linear-gradient(0deg, #1890ff 1px, transparent 1px);
+    background-size: 20px 20px;
+
+    &.drag-over {
+      background:
+        linear-gradient(90deg, #40a9ff 1px, transparent 1px), linear-gradient(0deg, #40a9ff 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 2px dashed #1890ff;
+    }
+  }
+
+  // 组件数量显示
+  .component-count {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 12px;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+
+    &:hover {
+      background: rgba(24, 144, 255, 0.1);
+      border-color: rgba(24, 144, 255, 0.3);
+      box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);
+    }
+  }
+}
+
+.empty-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+}
+
+.canvas-content {
+  position: relative;
+  min-height: 100%;
+  min-width: 100%;
+}
+
+.canvas-component {
+  position: absolute;
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 120px;
+  min-height: 60px;
+  cursor: move;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  user-select: none; // 防止拖拽时选中文本
+  transform-origin: center; // 确保旋转围绕中心点
+
+  &:hover {
+    border-color: #1890ff;
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+  }
+
+  &.selected {
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+  }
+
+  &.dragging {
+    opacity: 1;
+    box-shadow: 0 8px 24px rgba(24, 144, 255, 0.3);
+    z-index: 1000;
+  }
+
+  // 防止拖拽时出现残影
+  &:active {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .component-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #f0f0f0;
+    pointer-events: auto; // 确保按钮可以点击
+
+    .ant-btn {
+      color: #999;
+      transition: all 0.2s ease;
+
+      &:hover {
+        color: #ff4d4f;
+        background: rgba(255, 77, 79, 0.1);
+      }
+
+      &:active {
+        color: #cf1322;
+        background: rgba(255, 77, 79, 0.2);
+      }
+    }
+  }
+
+  .component-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    // 移除 pointer-events: none，恢复拖拽功能
+
+    .image-placeholder,
+    .table-placeholder,
+    .chart-placeholder {
+      width: 100%;
+      height: 40px;
+      background: #f0f0f0;
+      border: 1px dashed #d9d9d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 12px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 4px 8px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  }
+
+  // 旋转控制点
+  .rotate-handle {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 24px;
+    height: 24px;
+    background: #1890ff;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+    transition: none; // 移除过渡动画，减少延迟
+    z-index: 10;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    user-select: none; // 防止选中
+
+    &:hover {
+      background: #40a9ff;
+      transform: scale(1.1) translate3d(0, 0, 0);
+      box-shadow: 0 4px 12px rgba(24, 144, 255, 0.4);
+    }
+
+    &:active {
+      cursor: grabbing;
+      transform: scale(0.95) translate3d(0, 0, 0);
+    }
+  }
+}
+
+// 滚动条样式
+.canvas-area {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+}

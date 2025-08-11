@@ -1,0 +1,117 @@
+.drag-platform {
+  height: 100vh;
+  overflow: hidden;
+
+  // 顶部导航栏样式
+  .platform-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0 24px;
+    height: 64px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  // 左侧组件库样式
+  .component-sider {
+    background: #fafafa;
+    border-right: 1px solid #f0f0f0;
+    overflow-y: auto;
+  }
+
+  // 中间画布区域样式
+  .canvas-container {
+    background: #f5f5f5;
+    position: relative;
+    overflow: hidden;
+  }
+
+  // 右侧属性面板样式
+  .property-sider {
+    background: #fafafa;
+    border-left: 1px solid #f0f0f0;
+    overflow-y: auto;
+  }
+
+  // 底部工具栏样式
+  .platform-footer {
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+    padding: 12px 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+
+    .footer-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+  .drag-platform {
+    .component-sider {
+      width: 200px !important;
+    }
+
+    .property-sider {
+      width: 250px !important;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .drag-platform {
+    .component-sider {
+      width: 180px !important;
+    }
+
+    .property-sider {
+      width: 200px !important;
+    }
+
+    .platform-header {
+      padding: 0 16px;
+    }
+
+    .platform-footer {
+      padding: 12px 16px;
+    }
+  }
+}
+
+// 滚动条样式
+.component-sider,
+.property-sider {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+}

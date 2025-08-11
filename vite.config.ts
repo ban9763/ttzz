@@ -6,30 +6,11 @@ import { defineConfig } from 'vite';
 import viteCompression from 'vite-plugin-compression';
 import { createHtmlPlugin } from 'vite-plugin-html';
 
-// 读取changeEnv.js中的值
-const getBaseUrl = (path: string, key: string, defaultValue: string = '') => {
-  try {
-    const changeEnvContent = readFileSync(path, 'utf-8');
-    const baseUrlMatch = changeEnvContent.match(new RegExp(`${key}:\\s*['"]([^'"]+)['"]`));
-    return baseUrlMatch?.length ? baseUrlMatch[1] : defaultValue;
-  } catch (error) {
-    console.error(`读取${path}失败:`, error);
-    return defaultValue;
-  }
-};
-
 const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8'));
-const { version, date } = packageJson;
+const { version } = packageJson;
 
 export default defineConfig((env): UserConfig => {
   const { mode } = env;
-  const mode_env = mode === 'development' ? 'development_' : '';
-  const VITE_APP_BASE_URL = getBaseUrl(
-    `./public/${mode_env}change_env.js`,
-    'VITE_APP_BASE_URL',
-    'http://192.168.61.223:30039',
-  );
-  const VITE_APP_API = getBaseUrl(`./public/${mode_env}change_env.js`, 'VITE_APP_API', 'apiTest');
 
   return {
     plugins: [
@@ -93,18 +74,6 @@ export default defineConfig((env): UserConfig => {
       cssCodeSplit: true,
       // 配置预加载
       assetsInlineLimit: 4096,
-    },
-    server: {
-      // 关闭热更新，一般用于后端自测
-      hmr: !mode.includes('static'),
-      host: '192.168.100.202',
-      proxy: {
-        '/uamservice': {
-          target: VITE_APP_BASE_URL,
-          changeOrigin: true,
-          rewrite: (path: string) => path.replace(/^\/uamservice/, VITE_APP_API),
-        },
-      },
     },
     //路径别名配置如下
     resolve: {
