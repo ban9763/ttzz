@@ -1,28 +1,22 @@
 import { AppstoreOutlined, DeleteOutlined, RotateRightOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Typography } from 'antd';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CanvasComponent } from '../../types/component';
+import ComponentRenderer from '../../utils/ComponentRenderer';
 import './index.scss';
 
 const { Text } = Typography;
 
-interface CanvasComponent {
-  id: string;
-  key: string;
-  title: string;
-  x: number;
-  y: number;
-  rotation?: number;
-}
-
 interface CanvasProps {
   components: CanvasComponent[];
   selectedComponent: string | null;
-  onDrop?: (componentData: any, x: number, y: number) => void;
-  onDragOver?: (e: React.DragEvent) => void;
-  onComponentClick?: (componentId: string) => void;
-  onComponentDelete?: (componentId: string) => void;
-  onComponentMove?: (componentId: string, x: number, y: number) => void;
-  onComponentRotate?: (componentId: string, rotation: number) => void;
+  onDrop: (componentData: any, x: number, y: number) => void;
+  onDragOver: (e: React.DragEvent) => void;
+  onComponentClick: (componentId: string) => void;
+  onComponentDelete: (componentId: string) => void;
+  onComponentMove: (componentId: string, x: number, y: number) => void;
+  onComponentRotate: (componentId: string, rotation: number) => void;
+  onPropertyChange: (componentId: string, props: Record<string, any>) => void;
   collapsed?: boolean;
   showGrid?: boolean; // 是否显示栅格
   gridSize?: number; // 栅格大小
@@ -90,11 +84,15 @@ const Canvas: React.FC<CanvasProps> = ({
         relativeY = Math.round(relativeY / gridSize) * gridSize;
       }
 
-      // 解析组件数据
-      const componentData = JSON.parse(e.dataTransfer.getData('component'));
+      try {
+        // 解析组件数据
+        const componentData = JSON.parse(e.dataTransfer.getData('component'));
 
-      // 调用回调函数，传递组件数据和位置信息
-      onDrop(componentData, relativeX, relativeY);
+        // 调用回调函数，传递组件数据和位置信息
+        onDrop(componentData, relativeX, relativeY);
+      } catch (error) {
+        console.error('解析拖拽数据失败:', error);
+      }
     }
   };
 
@@ -266,30 +264,10 @@ const Canvas: React.FC<CanvasProps> = ({
     setDraggedComponent(null);
   };
 
-  const renderComponentPreview = (component: CanvasComponent) => {
-    switch (component.key) {
-      case 'text':
-        return <div>示例文本</div>;
-      case 'button':
-        return <Button>按钮</Button>;
-      case 'image':
-        return <div className="image-placeholder">图片</div>;
-      case 'input':
-        return <input placeholder="输入框" />;
-      case 'select':
-        return (
-          <select>
-            <option>选择器</option>
-          </select>
-        );
-      case 'table':
-        return <div className="table-placeholder">表格</div>;
-      case 'chart':
-        return <div className="chart-placeholder">图表</div>;
-      default:
-        return <div>未知组件</div>;
-    }
-  };
+  // 渲染组件预览
+  const renderComponentPreview = useCallback((component: CanvasComponent) => {
+    return <ComponentRenderer component={component} />;
+  }, []);
 
   // 右键菜单
   const getContextMenu = (componentId: string) => {

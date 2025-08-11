@@ -1,33 +1,10 @@
-import { Card, Tooltip, Typography } from 'antd';
+import { Card, Collapse, Tooltip, Typography } from 'antd';
 import React from 'react';
+import { componentRegistry } from '../../utils/ComponentRegistry';
 import './index.scss';
 
 const { Title, Text } = Typography;
-
-// 组件库数据
-const componentLibrary = [
-  {
-    key: 'text',
-    title: '文本',
-    icon: 'T',
-    category: '基础组件',
-    description: '文本显示组件',
-  },
-  {
-    key: 'button',
-    title: '按钮',
-    icon: 'B',
-    category: '基础组件',
-    description: '可点击按钮组件',
-  },
-  {
-    key: 'image',
-    title: '图片',
-    icon: 'I',
-    category: '媒体组件',
-    description: '图片显示组件',
-  },
-];
+const { Panel } = Collapse;
 
 interface ComponentLibraryProps {
   onDragStart?: (e: React.DragEvent, component: any) => void;
@@ -67,8 +44,72 @@ const ComponentLibrary: React.FC<ComponentLibraryProps> = ({ onDragStart, collap
       );
     }
 
-    return componentContent;
+    return <React.Fragment key={component.key}>{componentContent}</React.Fragment>;
   };
+
+  const renderCategory = (category: any) => {
+    if (collapsed) {
+      return (
+        <div key={category.key} className="category-collapsed">
+          {category.components.map((component: any) => renderComponent(component))}
+        </div>
+      );
+    }
+
+    return (
+      <Panel header={category.title} key={category.key} className="category-panel">
+        <div className="category-components">
+          {category.components.map((component: any) => renderComponent(component))}
+        </div>
+      </Panel>
+    );
+  };
+
+  const categories = componentRegistry.getCategories();
+
+  // 临时添加测试组件
+  const testComponents = [
+    {
+      key: 'test-text',
+      title: '测试文本',
+      icon: 'T',
+      category: '测试组件',
+      description: '测试文本组件',
+    },
+    {
+      key: 'test-button',
+      title: '测试按钮',
+      icon: 'B',
+      category: '测试组件',
+      description: '测试按钮组件',
+    },
+  ];
+
+  const testCategories = [
+    {
+      key: 'test',
+      title: '测试组件',
+      components: testComponents,
+    },
+  ];
+
+  // 如果没有组件，显示测试组件
+  if (categories.length === 0) {
+    return (
+      <div className={`component-library ${collapsed ? 'collapsed' : ''}`}>
+        {!collapsed && (
+          <div className="sider-header">
+            <Title level={5}>组件库 (测试模式)</Title>
+          </div>
+        )}
+        <div className="component-list">
+          <Collapse defaultActiveKey={testCategories.map(cat => cat.key)} ghost>
+            {testCategories.map(category => renderCategory(category))}
+          </Collapse>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`component-library ${collapsed ? 'collapsed' : ''}`}>
@@ -77,7 +118,15 @@ const ComponentLibrary: React.FC<ComponentLibraryProps> = ({ onDragStart, collap
           <Title level={5}>组件库</Title>
         </div>
       )}
-      <div className="component-list">{componentLibrary.map(component => renderComponent(component))}</div>
+      <div className="component-list">
+        {collapsed ? (
+          categories.map(category => renderCategory(category))
+        ) : (
+          <Collapse defaultActiveKey={categories.map(cat => cat.key)} ghost>
+            {categories.map(category => renderCategory(category))}
+          </Collapse>
+        )}
+      </div>
     </div>
   );
 };
