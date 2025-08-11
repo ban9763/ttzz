@@ -1,0 +1,103 @@
+{
+    // ESLint 和 Stylelint 验证的文件类型
+    "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+    "stylelint.validate": ["css", "scss", "less"],
+
+    // React 开发相关配置
+    "emmet.includeLanguages": {
+        "javascript": "javascriptreact",
+        "typescript": "typescriptreact"
+    },
+    "emmet.syntaxProfiles": {
+        "javascript": "jsx",
+        "typescript": "tsx"
+    },
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "javascript.preferences.importModuleSpecifier": "non-relative",
+    "typescript.preferences.importModuleSpecifier": "non-relative",
+    "javascript.preferences.quoteStyle": "single",
+    "typescript.preferences.quoteStyle": "single",
+
+    // 保存文件时自动执行的操作
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit", // 自动修复 ESLint 问题
+        "source.fixAll.stylelint": "explicit", // 自动修复 Stylelint 问题
+        "source.organizeImports": "explicit" // 自动整理导入语句
+    },
+
+    // 编辑器基本设置
+    "editor.rulers": [100], // 设置代码行长度标尺为 100 字符
+    "editor.defaultFormatter": "esbenp.prettier-vscode", // 默认使用 Prettier 格式化
+    "editor.formatOnSave": true, // 保存时自动格式化
+    "editor.tabSize": 2, // 设置缩进大小为 2 个空格
+    "editor.insertSpaces": true, // 使用空格而不是制表符进行缩进
+    "editor.detectIndentation": true, // 自动检测文件缩进
+    "editor.wordWrap": "on", // 启用自动换行
+    "editor.minimap.enabled": true, // 显示代码小地图
+    "editor.suggestSelection": "first", // 自动选择第一个建议
+    "editor.bracketPairColorization.enabled": true, // 启用括号对着色
+    "editor.guides.bracketPairs": true, // 显示括号对指南
+    "editor.smoothScrolling": true, // 启用平滑滚动
+    "editor.cursorBlinking": "smooth", // 光标平滑闪烁
+    "editor.cursorSmoothCaretAnimation": "on", // 启用光标平滑动画
+    "editor.multiCursorModifier": "alt", // 使用 Alt 键进行多光标操作
+    "editor.quickSuggestions": {
+        "strings": true // 在字符串中启用快速建议
+    },
+    "editor.acceptSuggestionOnEnter": "smart", // 智能接受建议
+    "editor.snippetSuggestions": "top", // 将代码片段建议显示在顶部
+    "editor.renderWhitespace": "boundary", // 显示空白字符
+    "editor.renderControlCharacters": true, // 显示控制字符
+    "editor.fontLigatures": true, // 启用字体连字（需要支持连字的字体）
+
+    // 文件相关设置
+    "files.autoSave": "afterDelay", // 延迟后自动保存
+    "files.autoSaveDelay": 1000, // 自动保存延迟时间（毫秒）
+    "files.trimTrailingWhitespace": true, // 自动删除行尾空格
+    "files.insertFinalNewline": true, // 文件末尾插入空行
+    "files.trimFinalNewlines": true, // 删 除文件末尾多余的空行
+    "files.eol": "\n", // 统一使用 LF 作为行尾符号
+
+    // 终端设置
+    "terminal.integrated.fontFamily": "MesloLGS NF", // 终端字体
+    "terminal.integrated.fontSize": 14, // 终端字体大小
+    "terminal.integrated.cursorBlinking": true, // 终端光标闪烁
+    "terminal.integrated.cursorStyle": "line", // 终端光标样式
+
+    // 为不同文件类型配置格式化工具
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // JavaScript 文件使用 Prettier 格式化
+    },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // JSX 文件使用 Prettier 格式化
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // TypeScript 文件使用 Prettier 格式化
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // TSX 文件使用 Prettier 格式化
+    },
+    "[vue]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // Vue 文件使用 Prettier 格式化
+    },
+    "[css]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // CSS 文件使用 Prettier 格式化
+    },
+    "[less]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // Less 文件使用 Prettier 格式化
+    },
+    "[scss]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // SCSS 文件使用 Prettier 格式化
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // HTML 文件使用 Prettier 格式化
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // JSON 文件使用 Prettier 格式化
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode" // JSONC 文件使用 Prettier 格式化
+    },
+    "cSpell.words": ["componets", "cssinjs", "Memu", "Sider"]
+}

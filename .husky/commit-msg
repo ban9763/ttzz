@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 运行 commitlint 验证提交消息
+echo "正在检查提交信息格式..."
+npx --no-install commitlint --edit "$1" || {
+  echo "提交信息格式不符合规范，请参考以下格式："
+  echo "feat: 新功能"
+  echo "fix: 修复bug"
+  echo "docs: 文档更新"
+  echo "style: 代码格式（不影响代码运行的变动）"
+  echo "refactor: 重构（既不是新增功能，也不是修改bug的代码变动）"
+  echo "perf: 性能优化"
+  echo "test: 增加测试"
+  echo "chore: 构建过程或辅助工具的变动"
+  exit 1
+}

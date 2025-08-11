@@ -1,0 +1,21 @@
+{
+    // 推荐的 VSCode 扩展列表
+    // 当其他开发者打开项目时，VSCode 会自动提示安装这些扩展
+    "recommendations": [
+        // 代码质量工具
+        "dbaeumer.vscode-eslint", // ESLint - JavaScript/TypeScript 代码检查工具
+        "editorconfig.editorconfig", // EditorConfig - 跨编辑器的代码风格配置
+        "esbenp.prettier-vscode", // Prettier - 代码格式化工具
+        "stylelint.vscode-stylelint", // Stylelint - CSS/SCSS/Less 代码检查工具
+
+        // React 开发工具
+        "dsznajder.es7-react-js-snippets", // React 代码片段生成器，提供常用的 React 组件模板
+        "formulahendry.auto-rename-tag", // 自动重命名配对的 HTML/XML/JSX 标签
+        "christian-kohler.path-intellisense", // 路径自动补全，提高文件引用效率
+
+        "mikestead.dotenv", // .env 文件支持，方便环境变量管理
+        "ms-vscode.vscode-typescript-next", // TypeScript 支持，提供类型检查和智能提示
+        "naumovs.color-highlight", // 颜色高亮显示，提升样式开发体验
+        "yoavbls.pretty-ts-errors", // 美化 TypeScript 错误提示，使错误信息更易读
+    ]
+}

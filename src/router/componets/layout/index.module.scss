@@ -1,0 +1,28 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  flex-direction: row;
+  .innerLayout {
+    display: flex;
+    flex-direction: column;
+    transition: 'all 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms';
+    padding-left: 260;
+    .layoutContent{
+      height: calc(100vh - 64px);
+      overflow: hidden;
+      padding: 4px 16px;
+      .contentFull{
+        height: calc(100vh - 40.6px);
+        width: calc(100vw - 32px);
+        overflow: auto;
+      }
+      .content{
+        height: calc(100vh - 40.6px);
+        width: calc(100vw - 32px - 140px);
+        overflow: auto;
+      }
+    }
+  }
+}

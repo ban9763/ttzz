@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 运行 lint-staged
+# echo "正在运行代码检查..."
+# npx --no-install lint-staged
+
+# 运行类型检查
+# echo "正在运行类型检查..."
+# npx --no-install tsc --noEmit
+
+# # 运行测试
+# echo "正在运行测试..."
+# npx --no-install jest --bail --findRelatedTests $(git diff --cached --name-only)

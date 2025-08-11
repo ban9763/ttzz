@@ -1,0 +1,299 @@
+.drag-platform {
+  height: 100vh;
+  overflow: hidden;
+
+  // 顶部导航栏样式
+  .platform-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0 24px;
+    height: 64px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  // 左侧组件库样式
+  .component-sider {
+    background: #fafafa;
+    border-right: 1px solid #f0f0f0;
+    overflow-y: auto;
+
+    .sider-header {
+      padding: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fff;
+    }
+
+    .component-list {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .component-item {
+      cursor: grab;
+      transition: all 0.3s ease;
+      border: 1px solid #f0f0f0;
+      background: #fff;
+
+      &:hover {
+        border-color: #1890ff;
+        box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        cursor: grabbing;
+      }
+
+      .component-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .component-icon {
+        width: 32px;
+        height: 32px;
+        background: #1890ff;
+        color: #fff;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .component-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .component-desc {
+          font-size: 12px;
+          line-height: 1.2;
+        }
+      }
+    }
+  }
+
+  // 中间画布区域样式
+  .canvas-container {
+    background: #f5f5f5;
+    position: relative;
+    overflow: hidden;
+
+    .canvas-area {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background:
+        linear-gradient(90deg, #f0f0f0 1px, transparent 1px), linear-gradient(0deg, #f0f0f0 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: auto;
+    }
+
+    .empty-canvas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 16px;
+    }
+
+    .canvas-content {
+      position: relative;
+      min-height: 100%;
+      min-width: 100%;
+    }
+
+    .canvas-component {
+      position: absolute;
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 8px;
+      min-width: 120px;
+      min-height: 60px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        border-color: #1890ff;
+        box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+      }
+
+      &.selected {
+        border-color: #1890ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      }
+
+      .component-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .component-preview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+
+        .image-placeholder,
+        .table-placeholder,
+        .chart-placeholder {
+          width: 100%;
+          height: 40px;
+          background: #f0f0f0;
+          border: 1px dashed #d9d9d9;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #999;
+          font-size: 12px;
+        }
+
+        input,
+        select {
+          width: 100%;
+          padding: 4px 8px;
+          border: 1px solid #d9d9d9;
+          border-radius: 4px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  // 右侧属性面板样式
+  .property-sider {
+    background: #fafafa;
+    border-left: 1px solid #f0f0f0;
+    overflow-y: auto;
+
+    .sider-header {
+      padding: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      background: #fff;
+    }
+
+    .property-content {
+      padding: 16px;
+    }
+
+    .empty-property {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      color: #999;
+    }
+
+    .property-input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-top: 4px;
+
+      &:focus {
+        outline: none;
+        border-color: #1890ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      }
+    }
+  }
+
+  // 底部工具栏样式
+  .platform-footer {
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+    padding: 12px 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+
+    .footer-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+  .drag-platform {
+    .component-sider {
+      width: 200px !important;
+    }
+
+    .property-sider {
+      width: 250px !important;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .drag-platform {
+    .component-sider {
+      width: 180px !important;
+    }
+
+    .property-sider {
+      width: 200px !important;
+    }
+
+    .platform-header {
+      padding: 0 16px;
+    }
+
+    .platform-footer {
+      padding: 12px 16px;
+    }
+  }
+}
+
+// 滚动条样式
+.component-sider,
+.property-sider,
+.canvas-area {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+}
